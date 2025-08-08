@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: authflow-backend
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        fromDatabase:
+          name: authflow-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: https://your-frontend-domain.netlify.app
+
+databases:
+  - name: authflow-db
+    databaseName: authflow
+    user: authflow_user
